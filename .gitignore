@@ -176,12 +176,27 @@ $RECYCLE.BIN/
 .Trash-*
 .nfs*
 
-# Logs
+# Logs (tutti i file di log inclusi quelli del nuovo sistema)
 logs/
 *.log
+*.log.*
+*.log.gz
 log/
 *.out
 *.err
+
+# Nuovi file di log dettagliati
+mcp_server.log
+mcp_api_requests.log
+mcp_http_requests.log
+mcp_interactions_detailed.log
+mcp_performance.log
+mcp_server_errors.log
+
+# Log rotati e compressi
+*.log.2*
+*.log.gz
+*.log.bz2
 
 # Runtime data
 pids

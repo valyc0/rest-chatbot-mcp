@@ -36,7 +36,7 @@ Dopo l'installazione, modifica il file `.env` con le tue chiavi API:
 
 ```env
 # Gemini API Key (da Google AI Studio)
-GEMINI_API_KEY=your_gemini_api_key_here
+GOOGLE_API_KEY=your_gemini_api_key_here
 
 # OpenRouter API Key (da openrouter.ai)
 OPENROUTER_API_KEY=your_openrouter_api_key_here
@@ -45,6 +45,8 @@ OPENROUTER_API_KEY=your_openrouter_api_key_here
 MCP_SERVER_PORT=8000
 LOG_LEVEL=INFO
 ```
+
+📋 **Per la documentazione completa di tutte le variabili `.env`, consulta [ENV_CONFIGURATION.md](ENV_CONFIGURATION.md)**
 
 #### Dove ottenere le chiavi API:
 
@@ -314,6 +316,44 @@ chatbot-ui/
 │   └── App.js       # Componente principale
 ├── package.json     # Dipendenze Node.js
 └── start.sh         # Script di avvio
+```
+
+## Configurazione Avanzata
+
+### 🔧 Configurazione Logging
+
+Il sistema include un sistema di logging avanzato completamente configurabile:
+
+```bash
+# Configurazione rapida logging
+./configure-logging.sh standard      # Default (200 caratteri)
+./configure-logging.sh long          # Messaggi lunghi (5000 caratteri)  
+./configure-logging.sh no-truncate   # Nessun troncamento (debug)
+./configure-logging.sh show          # Mostra configurazione corrente
+```
+
+**Documentazione dettagliata:**
+- 📋 [ENV_CONFIGURATION.md](ENV_CONFIGURATION.md) - Tutte le variabili `.env`
+- 📊 [LOGGING_CONFIG.md](LOGGING_CONFIG.md) - Configurazione logging
+- 📖 [LOGGING_SYSTEM.md](LOGGING_SYSTEM.md) - Sistema di logging completo
+
+### 🎛️ Parametri Principali nel .env
+
+```bash
+# Sistema di Logging
+LOG_LEVEL=INFO                    # DEBUG, INFO, WARNING, ERROR
+LOG_TRUNCATE_LENGTH=200          # Caratteri prima del troncamento
+LOG_DISABLE_TRUNCATION=false     # true per messaggi completi
+LOG_DIR=logs                     # Directory dei log
+LOG_MAX_BACKUP_DAYS=30          # Giorni di backup
+
+# Configurazione AI
+REQUEST_TIMEOUT=30               # Timeout richieste (secondi)
+MAX_TOKENS=4000                 # Token massimi risposta
+DEFAULT_TEMPERATURE=0.7         # Creatività (0.0-2.0)
+
+# Sistema Memoria
+CONVERSATION_MEMORY_LIMIT=30    # Messaggi ricordati per utente
 ```
 
 ## Risoluzione Problemi

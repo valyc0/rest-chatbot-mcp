@@ -1,10 +1,17 @@
 {
   "mcpServers": {
-    "1mcp-agent": {
-      "url": "http://localhost:3051/sse",
-      "headers": {},
-      "description": "1MCP Agent via HTTP/SSE",
-      "disabled": false
+    "jdbc-oracle": {
+      "type": "stdio",
+      "command": "/workspace/db-ready/quarkus-mcp-servers/jdk17/bin/java",
+      "args": [
+        "-jar",
+        "/workspace/db-ready/quarkus-mcp-servers/jdbc/target/mcp-server-jdbc-universal-999-SNAPSHOT.jar",
+        "--jdbc.url=jdbc:oracle:thin:@localhost:1521:xe",
+        "--jdbc.user=ORACLEUSR",
+        "--jdbc.password=ORACLEUSR",
+        "--jdbc.readonly=false"
+      ],
+      "cwd": "/workspace/db-ready/quarkus-mcp-servers/jdbc"
     }
   },
   "providers": {
@@ -14,9 +21,10 @@
       "models": [
         "gemini-1.5-flash",
         "gemini-1.5-pro",
-        "gemini-pro"
+        "gemini-pro",
+        "gemini-2.5-flash"
       ],
-      "disabled": true
+      "disabled": false
     },
     "openrouter": {
       "model": "deepseek/deepseek-chat-v3-0324:free",
@@ -24,7 +32,7 @@
       "models": [
         "deepseek/deepseek-chat-v3-0324:free",
         "anthropic/claude-3-sonnet",
-        "anthropic/claude-3-haiku", 
+        "anthropic/claude-3-haiku",
         "openai/gpt-4",
         "openai/gpt-3.5-turbo",
         "meta-llama/llama-2-70b-chat",
@@ -32,6 +40,16 @@
         "google/gemini-pro",
         "cohere/command-r-plus"
       ]
+    },
+    "ollama": {
+      "model": "deepseek-r1:1.5b",
+      "base_url": "http://localhost:11434",
+      "models": [
+        "deepseek-r1:1.5b",
+        "llama3",
+        "mistral"
+      ],
+      "disabled": false
     }
   },
   "default_provider": "openrouter",
